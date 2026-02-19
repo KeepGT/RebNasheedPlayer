@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+
+    <!-- SEO: Temel Meta Etiketleri -->
+    <title>Neşit Oynatıcı | Reb Nasheed Player | İlahi & Neşit Dinle</title>
+    <meta name="description"
+        content="Reb nasheed player, neşit oynatıcı, ilahi dinle. Ses kalitesi bozulmadan hız kontrolü, arama, liste. Açık/koyu tema ve mobil uyumlu.">
+    <meta name="keywords"
+        content="reb nasheed player, nasheed player, neşit oynatıcı, neşit, ilahi dinle, mp3 player, hız kontrolü, slowed, faster">
+    <meta name="author" content="YourName">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="Turkish">
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:title" content="Neşit Oynatıcı | Reb Nasheed Player">
+    <meta property="og:description"
+        content="İlahi ve neşit dinlemek için hız ayarlı, kaliteli mp3 player. Açık/koyu tema, mobil uyumlu.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://seninsiten.com">
+    <meta property="og:image" content="https://seninsiten.com/player-preview.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Neşit Oynatıcı | Reb Nasheed Player">
+    <meta name="twitter:description" content="Hız ayarlı, kaliteli ses, tema desteği, mobil uyumlu nasheed player.">
+    <meta name="twitter:image" content="https://seninsiten.com/player-preview.jpg">
+
+    <!-- JSON-LD Yapısal Veri (Schema.org) -->
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Neşit Oynatıcı / Reb Nasheed Player",
+    "description": "Ses kalitesi bozulmadan hız kontrolü yapabileceğiniz, arama özellikli, açık/koyu temalı mp3 player.",
+    "applicationCategory": "Multimedia",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "TRY"
+    },
+    "featureList": [
+      "MP3 oynatma",
+      "Hız kontrolü (0.25x - 3.0x)",
+      "Arama",
+      "Açık/Koyu tema",
+      "Mobil uyumlu",
+      "Kalıcı hafıza (IndexedDB)"
+    ],
+    "keywords": "reb nasheed player, nasheed player, neşit oynatıcı, ilahi dinle"
+  }
+  </script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="player-container">
+        <header class="player-header">
+            <div class="header-top">
+                <h1><i class="fa-solid fa-headphones"></i> Neşit Player</h1>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Tema değiştir">
+                    <i class="fa-solid fa-moon"></i>
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+            </div>
+            <p class="subtitle">Ses kalitesi bozulmadan hız değiştir — reb nasheed, ilahi, neşit dinle</p>
+        </header>
+
+        <!-- Dosya yükleme alanı -->
+        <div class="file-upload-area">
+            <label for="audio-file-input" class="file-label">
+                <i class="fa-solid fa-cloud-arrow-up"></i> MP3 / Neşit yükle
+            </label>
+            <input type="file" id="audio-file-input" accept="audio/*" multiple class="file-input">
+            <div class="info-note">İstediğin kadar dosya yükle, hafızada kalır</div>
+        </div>
+
+        <!-- Arama kutusu -->
+        <div class="search-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="search-input" placeholder="Neşit ara (dosya adı)..." class="search-input">
+        </div>
+
+        <!-- Playlist -->
+        <div class="playlist-section">
+            <h2><i class="fa-regular fa-rectangle-list"></i> Yüklü Neşitler <span id="file-count" class="badge">0</span>
+            </h2>
+            <div class="playlist-scroll" id="playlist-container">
+                <ul id="playlist" class="playlist"></ul>
+                <div class="empty-playlist" id="empty-playlist-msg">Henüz dosya yok. Neşit yüklemek için tıkla.</div>
+            </div>
+        </div>
+
+        <!-- Player kontrolleri -->
+        <div class="audio-player-ui">
+            <div class="track-info" id="track-info">
+                <span id="current-track-name"><i class="fa-regular fa-music"></i> Neşit seçilmedi</span>
+            </div>
+
+            <!-- Zaman ve progress bar -->
+            <div class="progress-container">
+                <span class="time current" id="current-time">0:00</span>
+                <div class="progress-bar" id="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+                </div>
+                <span class="time duration" id="duration-time">0:00</span>
+            </div>
+
+            <!-- Butonlar + hız + ses -->
+            <div class="controls-row">
+                <button id="play-pause-btn" class="control-btn play-pause" disabled>
+                    <i class="fa-solid fa-play" id="play-icon"></i>
+                </button>
+
+                <div class="speed-control">
+                    <label for="speed-slider"><i class="fa-solid fa-gauge-high"></i> Hız</label>
+                    <input type="range" id="speed-slider" min="0.25" max="3.0" value="1.0" step="0.05"
+                        class="speed-slider">
+                    <span id="speed-value" class="speed-value">1.00x</span>
+                </div>
+
+                <div class="volume-control">
+                    <i class="fa-solid fa-volume-high" id="volume-icon"></i>
+                    <input type="range" id="volume-slider" min="0" max="1" value="0.8" step="0.01"
+                        class="volume-slider">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio-player" style="display: none;"></audio>
+    <script src="app.js"></script>
+</body>
+
+</html>
